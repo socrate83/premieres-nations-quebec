@@ -1,30 +1,33 @@
 #!/usr/bin/env node
+/**
+ * Vérifie qu'aucun hébergeur d'images / app externe interdit ne reste dans le site.
+ * Interdit : hôtes *base44* (media ou app). Les images doivent être locales.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const assetDir = path.join(root, 'assets', 'images');
-const assets = new Set(fs.readdirSync(assetDir));
-const files = [];
+const bad = [];
+const exts = new Set(['.html', '.js', '.mjs', '.json', '.jsx', '.md', '.css', '.mhtml']);
+const forbid = /(?:media\.)?base44\.com|base44\.app/i;
+
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === '.git' || entry.name === 'node_modules') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.name.endsWith('.html')) files.push(full);
+    else if (exts.has(path.extname(entry.name))) {
+      if (path.basename(full) === 'repair-local-images.mjs') continue;
+      const text = fs.readFileSync(full, 'utf8');
+      if (forbid.test(text)) bad.push(path.relative(root, full));
+    }
   }
 }
+
 walk(root);
-let changed = 0;
-for (const file of files) {
-  const original = fs.readFileSync(file, 'utf8');
-  const updated = original.replace(
-    /https:\/\/media\.base44\.com\/images\/public\/[^"'\\s)]+\/([^"'\\s)]+\.(?:png|jpg|jpeg|webp|gif))/gi,
-    (url, filename) => assets.has(filename) ? `assets/images/${filename}` : url
-  );
-  if (updated !== original) {
-    fs.writeFileSync(file, updated, 'utf8');
-    changed++;
-  }
+if (bad.length) {
+  console.error(`Hôte externe interdit encore présent dans ${bad.length} fichier(s) :`);
+  for (const f of bad) console.error(' -', f);
+  process.exit(1);
 }
-console.log(`Images locales appliquées dans ${changed} page(s).`);
+console.log('OK — aucune URL base44.com / base44.app dans le site.');
