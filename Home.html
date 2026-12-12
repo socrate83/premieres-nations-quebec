@@ -139,12 +139,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .serie-blog-wrap#serie-blog{scroll-margin-top:74px}
     .serie-blog-sub{margin-bottom:1.25rem}
     .serie-notice{max-width:880px;margin:0 auto 1.5rem;padding:1rem 1.15rem;border-radius:14px;border:1px solid rgba(232,176,32,0.28);background:rgba(200,146,10,0.07);font-size:0.86rem;line-height:1.65;color:rgba(255,255,255,0.7)}
-    .carnets-pierre-wrap{max-width:880px;margin:2.5rem auto 0;padding:1.5rem 1.75rem;border-radius:16px;border:2px solid rgba(232,176,32,0.35);background:linear-gradient(135deg,rgba(139,46,46,0.1),rgba(10,26,10,0.18))}
-    .carnets-pierre-wrap h3{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,1.65rem);color:var(--or-clair);margin-bottom:0.6rem}
-    .carnets-pierre-wrap p{font-size:0.92rem;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:1rem}
+    .carnets-pierre-wrap{max-width:880px;margin:2.5rem auto 0;padding:1.5rem 1.75rem;border-radius:16px;border:2px dashed rgba(201,169,98,0.55);background:linear-gradient(160deg,rgba(92,48,28,0.28),rgba(10,18,28,0.55));font-family:Georgia,'Times New Roman',serif}
+    .carnets-pierre-wrap .carnet-badge{display:inline-block;font-family:'Lato',sans-serif;font-size:0.68rem;letter-spacing:2.5px;text-transform:uppercase;color:#1a1208;background:#e8c96b;font-weight:800;padding:0.35rem 0.75rem;border-radius:4px;margin-bottom:0.85rem}
+    .carnets-pierre-wrap h3{font-family:Georgia,'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,1.65rem);color:#f0d78c;margin-bottom:0.6rem;font-style:italic}
+    .carnets-pierre-wrap p{font-size:0.92rem;color:rgba(255,240,210,0.78);line-height:1.7;margin-bottom:1rem}
+    .carnets-pierre-wrap .carnet-note{font-family:'Lato',sans-serif;font-size:0.82rem;color:rgba(255,230,180,0.65);border-left:3px solid rgba(232,201,107,0.55);padding:0.55rem 0.85rem;margin:0 0 1.1rem;background:rgba(0,0,0,0.22)}
     .carnets-pierre-btns{display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center}
-    .carnets-pierre-btns a{display:inline-block;background:var(--or);color:#000;font-weight:700;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;padding:0.6rem 1.25rem;border-radius:999px;text-decoration:none}
-    .carnets-pierre-btns a.secondary{background:transparent;color:var(--or-clair);border:1px solid rgba(232,176,32,0.5)}
+    .carnets-pierre-btns a{display:inline-block;background:var(--or);color:#000;font-weight:700;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;padding:0.6rem 1.25rem;border-radius:999px;text-decoration:none;font-family:'Lato',sans-serif}
+    .carnets-pierre-btns a.secondary{background:transparent;color:#f0d78c;border:1px solid rgba(232,176,32,0.5)}
+
+    /* PARCOURS THÉMATIQUES + HÉRITAGE VIVANT */
+    .parcours-sec,#heritage-vivant{scroll-margin-top:74px}
+    .parcours-sec{padding:4.5rem 2rem;background:#0f0f12;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)}
+    .parcours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem;max-width:1100px;margin:0 auto}
+    .parcours-card{background:#16161c;border:1px solid rgba(232,176,32,0.22);border-radius:14px;padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:0.65rem}
+    .parcours-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--or-clair);margin:0}
+    .parcours-card p{font-size:0.88rem;color:rgba(255,255,255,0.62);line-height:1.55;margin:0}
+    .parcours-links{display:flex;flex-direction:column;gap:0.4rem;margin-top:0.35rem}
+    .parcours-links a{color:#fff;text-decoration:none;font-size:0.86rem;padding:0.45rem 0.65rem;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)}
+    .parcours-links a:hover{border-color:rgba(232,176,32,0.35);color:var(--or-clair)}
+    .parcours-links a span{color:var(--or-clair);font-weight:800;margin-right:0.35rem;font-size:0.75rem}
+    .heritage-sec{padding:4.5rem 2rem;background:linear-gradient(180deg,#12140f,#0d0d0d)}
+    .heritage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.15rem;max-width:1100px;margin:1.5rem auto 0}
+    .bridge-card{background:#1a1a16;border:1px solid rgba(200,146,10,0.35);border-radius:14px;padding:1.35rem 1.4rem}
+    .bridge-card .bridge-label{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--or-clair);font-weight:800;margin-bottom:0.55rem}
+    .bridge-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin:0 0 0.65rem;line-height:1.3}
+    .bridge-card p{font-size:0.9rem;color:rgba(255,255,255,0.68);line-height:1.65;margin:0 0 1rem}
+    .bridge-actions{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .bridge-actions a{display:inline-block;background:var(--or);color:#000;font-weight:700;font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;padding:0.55rem 0.95rem;border-radius:999px;text-decoration:none}
+    .bridge-actions a.ghost{background:transparent;color:var(--or-clair);border:1px solid rgba(232,176,32,0.45)}
     .serie-load-err{text-align:center;color:#c98888;font-size:0.9rem;margin-top:1rem}
     .serie-group{margin-bottom:2.75rem}
     .serie-head-sm{font-family:'Playfair Display',serif;color:var(--or-clair);font-size:1.12rem;text-align:center;margin-bottom:1.1rem;border-bottom:1px solid rgba(200,146,10,0.25);padding-bottom:0.5rem}
@@ -181,8 +204,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- TOP NAV -->
   <nav class="top-nav">
     <a href="index.html" data-i18n="nav.home">🏠 Accueil</a>
+    <a href="#parcours" onclick="document.getElementById('parcours').scrollIntoView({behavior:'smooth'});return false;">🧭 Parcours</a>
+    <a href="#heritage-vivant" onclick="document.getElementById('heritage-vivant').scrollIntoView({behavior:'smooth'});return false;">🌱 Aujourd’hui</a>
     <a href="Carnets.html">📜 Carnets de Pierre</a>
-    <a href="#serie-blog" onclick="document.getElementById('serie-blog').scrollIntoView({behavior:'smooth'});return false;" data-i18n="nav.articles">📚 Articles 1–79</a>
+    <a href="#serie-blog" onclick="document.getElementById('serie-blog').scrollIntoView({behavior:'smooth'});return false;" data-i18n="nav.articles">📚 Index 1–84</a>
     <a href="#nations" onclick="document.getElementById('nations').scrollIntoView({behavior:'smooth'});return false;" data-i18n="nav.nations">📰 Nations</a>
     <a href="Videos.html" data-i18n="nav.videos">🎬 Vidéos</a>
     <a href="Audio.html" data-i18n="nav.audio">📻 Audio</a>
@@ -198,7 +223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="hero-eyebrow" data-i18n="home.heroEyebrow">Série complète · 11 nations + Inuit</p>
       <h1 data-i18n-html="home.heroTitle">Peuples<br/>Autochtones<br/>du <span>Québec</span></h1>
       <p class="hero-sub" data-i18n="home.heroSub">Une série d'articles approfondis sur les Premières Nations et les Inuit qui habitent le territoire québécois depuis des millénaires.</p>
-      <button class="hero-cta" onclick="document.getElementById('nations').scrollIntoView({behavior:'smooth'})" data-i18n="home.heroCta">Découvrir les nations →</button>
+      <button class="hero-cta" onclick="document.getElementById('heritage-vivant').scrollIntoView({behavior:'smooth'})" data-i18n="home.heroCta">Héritage vivant →</button>
     </div>
     <div class="hero-scroll" data-i18n="home.heroScroll">↓ Explorer</div>
   </section>
@@ -217,6 +242,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="gold-line"></div>
     <p data-i18n="home.introP1">Bien avant que Jacques Cartier n'aperçoive les rives du Saint-Laurent en 1534, des dizaines de nations autochtones habitaient ce territoire depuis des millénaires.</p>
     <p data-i18n="home.introP2">Cette série d'articles vous invite à découvrir les 11 Premières Nations et les Inuit du Nunavik — leur histoire, leur culture, leurs traditions et leur place dans le Québec contemporain.</p>
+  </section>
+
+  <!-- HÉRITAGE VIVANT : ponts passé ↔ présent -->
+  <section class="heritage-sec" id="heritage-vivant" aria-labelledby="heritage-title">
+    <h2 class="grid-title" id="heritage-title">Héritage vivant</h2>
+    <p class="grid-sub">Le passé légitime le présent — le présent prouve la résilience du passé</p>
+    <p style="text-align:center;max-width:720px;margin:0 auto 0.5rem;color:rgba(255,255,255,0.62);font-size:0.95rem;line-height:1.7;">
+      La promesse du site — <em>« Ces peuples n’appartiennent pas au passé »</em> — se lit ici en ponts concrets entre articles historiques et enjeux d’aujourd’hui.
+    </p>
+    <div class="heritage-grid">
+      <article class="bridge-card">
+        <div class="bridge-label">Éducation · Langues</div>
+        <h3>De l’école d’hier à la revitalisation linguistique</h3>
+        <p>L’article sur l’éducation autochtone (#27) rencontre la renaissance des langues (#12) — l’atikamekw compte déjà plus de 1&nbsp;000 articles sur Wikipédia.</p>
+        <div class="bridge-actions">
+          <a href="27-education-autochtone.html">#27 Éducation</a>
+          <a class="ghost" href="12-langues-autochtones.html">#12 Langues</a>
+          <a class="ghost" href="LanguesAutochtones.html">Page langues</a>
+        </div>
+      </article>
+      <article class="bridge-card">
+        <div class="bridge-label">Pouvoir · Résistance</div>
+        <h3>Matriarches d’autrefois, résistances d’aujourd’hui</h3>
+        <p>Le pouvoir des femmes (#7 / #28) rejoint la lutte contemporaine documentée par l’ENFFADA — même fil rouge, deux siècles d’écart.</p>
+        <div class="bridge-actions">
+          <a href="07-femmes-pouvoir.html">#7 Pouvoir des femmes</a>
+          <a class="ghost" href="28-femmes-autochtones.html">#28 Femmes</a>
+          <a class="ghost" href="FemmesAutochtones.html">Page femmes</a>
+        </div>
+      </article>
+      <article class="bridge-card">
+        <div class="bridge-label">Enjeux d’aujourd’hui</div>
+        <h3>Tourisme responsable &amp; défis contemporains</h3>
+        <p>Les articles #69 et #70 — longtemps relégués dans la liste numérique — sont mis en avant pour ancrer la mission « cultures vivantes ».</p>
+        <div class="bridge-actions">
+          <a href="article69.html">#69 Tourisme responsable</a>
+          <a class="ghost" href="article70.html">#70 Enjeux contemporains</a>
+          <a class="ghost" href="17-premieres-nations-aujourdhui.html">#17 Aujourd’hui</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PARCOURS THÉMATIQUES (complètent l’index numérique) -->
+  <section class="parcours-sec" id="parcours" aria-labelledby="parcours-title">
+    <h2 class="grid-title" id="parcours-title">Parcours thématiques</h2>
+    <p class="grid-sub">Des portes d’entrée — l’index numéroté reste disponible plus bas</p>
+    <div class="parcours-grid">
+      <article class="parcours-card">
+        <h3>Diplomatie &amp; gouvernance</h3>
+        <p>Démocratie iroquoise, traités et Grande Paix de Montréal — un hub pour explorer le pouvoir et les alliances sans scroller de #1 à #84.</p>
+        <div class="parcours-links">
+          <a href="04-iroquois-democratie.html"><span>#4</span> Démocratie iroquoise</a>
+          <a href="08-traite-diplomatie.html"><span>#8</span> Traités &amp; diplomatie</a>
+          <a href="49-grande-paix-montreal-1701.html"><span>#49</span> Grande Paix de Montréal (1701)</a>
+        </div>
+      </article>
+      <article class="parcours-card">
+        <h3>Spiritualité &amp; lieux sacrés</h3>
+        <p>Nature, sites sacrés et rêves-messagers — reliés hors de leur série numérique pour une lecture transversale.</p>
+        <div class="parcours-links">
+          <a href="01-spiritualite-nature-premieres-nations.html"><span>#1</span> Spiritualité &amp; nature</a>
+          <a href="16-sites-sacres.html"><span>#16</span> Sites sacrés</a>
+          <a href="41-reves-messagers-invisibles.html"><span>#41</span> Rêves, messagers invisibles</a>
+        </div>
+      </article>
+      <article class="parcours-card">
+        <h3>Index complet</h3>
+        <p>Vous préférez la progression pédagogique #1 → #84 ? L’index numérique reste intact — deux voies, un même savoir.</p>
+        <div class="parcours-links">
+          <a href="#serie-blog"><span>↗</span> Voir la série numérotée</a>
+          <a href="Articles.html"><span>↗</span> Page Articles</a>
+          <a href="Carnets.html"><span>↗</span> Carnets narratifs (fiction historique)</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- NATIONS GRID -->
@@ -382,8 +483,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div id="carnets-pierre" class="carnets-pierre-wrap">
-      <h3 data-i18n="home.carnetsTitle">📜 Les Carnets de Pierre le Fouineur</h3>
-      <p data-i18n="home.carnetsDesc">Récits d'un coureur des bois à travers les 11 Premières Nations — chasse, pêche, feu, hiver, portages. 5 carnets publiés. Lecture vocale · EN / ES.</p>
+      <div class="carnet-badge">Fiction historique · narration immersive</div>
+      <h3 data-i18n="home.carnetsTitle">Les Carnets de Pierre le Fouineur</h3>
+      <p class="carnet-note">Note éditoriale : ces textes sont des <strong>récits à la première personne</strong> (coureur des bois). Ils ne remplacent pas les articles encyclopédiques sourcés — le contrat de lecture est volontairement distinct.</p>
+      <p data-i18n="home.carnetsDesc">Chasse, pêche, feu, hiver, portages — 5 carnets publiés. Lecture vocale · EN / ES.</p>
       <div class="carnets-pierre-btns">
         <a href="Carnets.html" data-i18n="home.carnetsDiscover">Découvrir les carnets →</a>
         <a href="80-les-routes-deau-et-portages-pierre-le-fouineur.html" class="secondary" data-i18n="home.carnetsLatest">Dernier : Les routes d'eau (n° 5) →</a>
@@ -391,9 +494,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div id="serie-blog" class="serie-blog-wrap">
-      <h3 class="article-block-title" data-i18n="home.serieTitle">Série thématique — Les articles (84)</h3>
-      <p class="grid-sub serie-blog-sub" data-i18n="home.serieSub">9 séries (#1 à #84) : spiritualité, histoire, savoir-faire québécois, Sagesse Oubliée, culture vivante… Chaque carte ouvre un article.</p>
-      <div class="serie-notice" role="note"><span data-i18n="home.serieNotice">Tous les articles au même endroit. Série 1 (#1–#10) à Série 9 (#81–#90) — lecture vocale sur chaque page.</span></div>
+      <h3 class="article-block-title" data-i18n="home.serieTitle">Index numérique — Les articles (84)</h3>
+      <p class="grid-sub serie-blog-sub" data-i18n="home.serieSub">Progression pédagogique #1 à #84. Pour une exploration thématique, utilisez les <a href="#parcours" style="color:var(--or-clair)">parcours</a> plus haut.</p>
+      <div class="serie-notice" role="note"><span data-i18n="home.serieNotice">Index complet conservé : Série 1 (#1–#10) à Série 9 — complément des parcours thématiques, pas un remplacement.</span></div>
       <div id="serie-blog-mount"></div>
       <p id="serie-blog-load-err" class="serie-load-err" hidden>Réessayer sans bloqueur de contenu ou recharger ; le fichier <code>blog-serie-articles.json</code> doit être accessible.</p>
     </div>
