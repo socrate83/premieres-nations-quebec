@@ -233,6 +233,51 @@
     });
   }
 
+  /** Cartes de l'index numérique sur Home.html (#serie-blog-mount). */
+  function snapshotSerieBlogCardsFr() {
+    document.querySelectorAll('.serie-card-blog[data-pn-article-file]').forEach(function (card) {
+      var h = card.querySelector('h4, h3, .serie-card-title');
+      var p = card.querySelector('p, .serie-card-teaser');
+      if (h && card.getAttribute('data-pn-fr-title') === null) {
+        card.setAttribute('data-pn-fr-title', h.textContent);
+      }
+      if (p && card.getAttribute('data-pn-fr-teaser') === null) {
+        card.setAttribute('data-pn-fr-teaser', p.textContent);
+      }
+    });
+  }
+
+  function applySerieBlogCards(lang) {
+    if (!document.querySelector('.serie-card-blog[data-pn-article-file]')) return;
+    snapshotSerieBlogCardsFr();
+
+    if (lang === 'fr') {
+      document.querySelectorAll('.serie-card-blog[data-pn-article-file]').forEach(function (card) {
+        var h = card.querySelector('h4, h3, .serie-card-title');
+        var p = card.querySelector('p, .serie-card-teaser');
+        var frTitle = card.getAttribute('data-pn-fr-title');
+        var frTeaser = card.getAttribute('data-pn-fr-teaser');
+        if (h && frTitle !== null) h.textContent = frTitle;
+        if (p && frTeaser !== null) p.textContent = frTeaser;
+      });
+      return;
+    }
+
+    fetchBlogCatalogI18n().then(function (data) {
+      if (!data || !data[lang]) return;
+      var map = data[lang];
+      document.querySelectorAll('.serie-card-blog[data-pn-article-file]').forEach(function (card) {
+        var file = card.getAttribute('data-pn-article-file');
+        var t = map[file];
+        if (!t) return;
+        var h = card.querySelector('h4, h3, .serie-card-title');
+        var p = card.querySelector('p, .serie-card-teaser');
+        if (h && t.title) h.textContent = t.title;
+        if (p && t.teaser) p.textContent = t.teaser;
+      });
+    });
+  }
+
   function renderSwitcher() {
     if (document.getElementById('pn-lang-switcher')) return;
     var wrap = document.createElement('div');
@@ -299,6 +344,7 @@
     snapshotSerieGroupHeadingsFr();
     applySerieGroupHeadings(currentLang);
     applyArticlesCatalog(currentLang);
+    applySerieBlogCards(currentLang);
     if (typeof window.pnUpdateMediathequeI18n === 'function') window.pnUpdateMediathequeI18n();
     if (typeof window.pnUpdateVideosI18n === 'function') window.pnUpdateVideosI18n();
     if (typeof window.pnApplyNationI18n === 'function') window.pnApplyNationI18n(currentLang);
