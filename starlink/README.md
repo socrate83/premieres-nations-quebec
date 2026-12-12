@@ -32,3 +32,8 @@ Tous les boutons « Commander » et les liens vers starlink.com (hors support) s
 | `chalet-montagne-hiver.png` | Canada — hiver |
 | `camping-montagne.png` | Canada — usages |
 | `carte-disponibilite-fr.png` | Europe — disponibilité |
+
+## Podcast
+
+Page publique : `podcast-histoire-starlink.html` (script oral ~6–7 min).
+Source Markdown : `podcast-histoire-starlink.md`.

@@ -36,7 +36,7 @@
     el.style.cssText =
       'background:#5c1a1a;color:#fff;text-align:center;padding:0.5rem 1rem;font-size:0.82rem;font-weight:600;';
     el.textContent =
-      'Guide Starlink : lien de parrainage non configuré (fichier referral.json). Les liens mènent à starlink.com sans code.';
+      'Guide Starlink : configuration des liens Starlink.com incomplète (referral.json). Les liens mènent au site officiel sans code.';
     document.body.prepend(el);
   }
 
