@@ -339,6 +339,10 @@
     "Mi_kmaq/Micmacs.html": {
       "title": "The Mi'kmaq — History and Culture",
       "teaser": "History and culture of the Mi'kmaq nation."
+    },
+    "85-contes-noel-recits-hiver-premieres-nations.html": {
+      "title": "Christmas, solstice and winter tales — The eleven nations of Quebec",
+      "teaser": "Do they celebrate Christmas? Real winter stories, missions and traditions today — without invented « Native Christmas » legends."
     }
   },
   "es": {
@@ -681,6 +685,10 @@
     "Mi_kmaq/Micmacs.html": {
       "title": "Los Mi'kmaq — Historia y cultura",
       "teaser": "Historia y cultura de la nación Mi'kmaq."
+    },
+    "85-contes-noel-recits-hiver-premieres-nations.html": {
+      "title": "Navidad, solsticio y cuentos de invierno — Las once naciones de Québec",
+      "teaser": "¿Celebran la Navidad? Relatos reales de invierno, misiones y tradiciones actuales — sin « leyendas navideñas » inventadas."
     }
   }
 }

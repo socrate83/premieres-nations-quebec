@@ -529,7 +529,7 @@
       ]
     },
     {
-      "label": "Série 9 — articles 81 à 84",
+      "label": "Série 9 — articles 81 à 85",
       "items": [
         {
           "n": "81",
@@ -554,13 +554,19 @@
           "title": "Les Micmacs (Mi'kmaq) — Histoire et Culture",
           "teaser": "Peuple autochtone de la Gaspésie et des Maritimes : langue mi'kmaw, territoire, légendes et résistance culturelle.",
           "file": "Mi_kmaq/Micmacs.html"
+        },
+        {
+          "n": "85",
+          "title": "Noël, solstice et contes d'hiver — Les onze nations du Québec",
+          "teaser": "Fêtent-elles Noël ? Véritables récits d'hiver, missions et traditions d'aujourd'hui — sans fausses « légendes de Noël » inventées.",
+          "file": "85-contes-noel-recits-hiver-premieres-nations.html"
         }
       ]
     }
   ],
   "stats": {
-    "articlesNumbered": 84,
+    "articlesNumbered": 85,
     "withFeatured": true,
-    "nextArticle": 85
+    "nextArticle": 86
   }
 }
