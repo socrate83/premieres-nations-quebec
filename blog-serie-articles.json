@@ -525,13 +525,19 @@
           "title": "Les routes d'eau et les portages de Pierre le Fouineur",
           "teaser": "Carnets 1892-1921 : déplacements sur l'eau et à terre, avec les dates et points de repère du parcours.",
           "file": "80-les-routes-deau-et-portages-pierre-le-fouineur.html"
+        },
+        {
+          "n": "81",
+          "title": "Noël, solstice et contes d'hiver — Les onze nations du Québec",
+          "teaser": "Fêtent-elles Noël ? Véritables récits d'hiver, missions et traditions d'aujourd'hui — sans fausses « légendes de Noël » inventées.",
+          "file": "81-contes-noel-recits-hiver-premieres-nations.html"
         }
       ]
     }
   ],
   "stats": {
-    "articlesNumbered": 80,
+    "articlesNumbered": 81,
     "withFeatured": true,
-    "nextArticle": 81
+    "nextArticle": 82
   }
 }
