@@ -324,7 +324,23 @@
       "title": "The water routes and portages of Pierre le Fouineur",
       "teaser": "Diaries 1892-1921: travel by water and land, with route dates and key landmarks."
     },
-    "81-contes-noel-recits-hiver-premieres-nations.html": {
+    "81-les-habits-des-premieres-nations.html": {
+      "title": "Clothing of the First Nations of Quebec",
+      "teaser": "Beyond leather and fur: materials, patterns, painted Naskapi coats, pow-wow regalia and Gustoweh headdresses."
+    },
+    "82 - Joyau meconu des des algonquins.html": {
+      "title": "Hunter's Point / Wolf Lake: a little-known Algonquin gem",
+      "teaser": "A lesser-known Algonquin jewel of the territory."
+    },
+    "Maliseet/Maliseet.html": {
+      "title": "The Maliseet (Wolastoqiyik) — History and Culture",
+      "teaser": "History and culture of the Maliseet nation."
+    },
+    "Mi_kmaq/Micmacs.html": {
+      "title": "The Mi'kmaq — History and Culture",
+      "teaser": "History and culture of the Mi'kmaq nation."
+    },
+    "85-contes-noel-recits-hiver-premieres-nations.html": {
       "title": "Christmas, solstice and winter tales — The eleven nations of Quebec",
       "teaser": "Do they celebrate Christmas? Real winter stories, missions and traditions today — without invented « Native Christmas » legends."
     }
@@ -654,7 +670,23 @@
       "title": "Las rutas acuaticas y los portajes de Pierre le Fouineur",
       "teaser": "Cuadernos 1892-1921: desplazamientos por agua y tierra, con fechas y puntos clave del recorrido."
     },
-    "81-contes-noel-recits-hiver-premieres-nations.html": {
+    "81-les-habits-des-premieres-nations.html": {
+      "title": "Los vestidos de las Primeras Naciones de Quebec",
+      "teaser": "Mas alla del cuero y la piel: materiales, motivos, mantos pintados naskapi, regalia de pow-wow y tocados Gustoweh."
+    },
+    "82 - Joyau meconu des des algonquins.html": {
+      "title": "Hunter’s Point / Wolf Lake: una joya algonquina poco conocida",
+      "teaser": "Una joya algonquina poco conocida del territorio."
+    },
+    "Maliseet/Maliseet.html": {
+      "title": "Los Maliseet (Wolastoqiyik) — Historia y cultura",
+      "teaser": "Historia y cultura de la nación Maliseet."
+    },
+    "Mi_kmaq/Micmacs.html": {
+      "title": "Los Mi'kmaq — Historia y cultura",
+      "teaser": "Historia y cultura de la nación Mi'kmaq."
+    },
+    "85-contes-noel-recits-hiver-premieres-nations.html": {
       "title": "Navidad, solsticio y cuentos de invierno — Las once naciones de Québec",
       "teaser": "¿Celebran la Navidad? Relatos reales de invierno, misiones y tradiciones actuales — sin « leyendas navideñas » inventadas."
     }
