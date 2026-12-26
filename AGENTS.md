@@ -6,7 +6,8 @@ Static, multilingual (FR / EN / ES) educational website published via **GitHub P
 See `README.md` for the project overview and public links.
 
 Skill projet (agents) : `.cursor/skills/premieres-nations-quebec/SKILL.md`
-— nations, Inuit, articles, site GitHub, publication.
+— nations, Inuit, articles, photos, vidéos, audio, site GitHub, publication.
+Base médiathèque : `python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py <mots>`
 
 ## Cursor Cloud specific instructions
 

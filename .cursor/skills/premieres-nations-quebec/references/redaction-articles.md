@@ -28,7 +28,8 @@ Après un nouvel article :
 2. Mettre à jour le compteur i18n si le projet le fait déjà (`scripts/sync-article-count-i18n.py` ou `.mjs`)
 3. Préparer `locales/articles/{slug}.json` (EN + ES)
 4. Preview locale
-5. Attendre « OK, publie »
+5. Reconstruire la base : `python3 .cursor/skills/premieres-nations-quebec/scripts/rebuild-base.py`
+6. Attendre « OK, publie »
 
 Le slug i18n = `data-pn-article-slug` ou le nom de fichier sans `.html`.
 

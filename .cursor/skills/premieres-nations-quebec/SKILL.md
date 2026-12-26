@@ -7,7 +7,8 @@ description: >-
   nation (Abénaquis, Algonquins, Atikamekw, Cris, Hurons-Wendat, Innus,
   Malécites, Micmacs/Mi'kmaq, Mohawks, Naskapis), d'un article de la série,
   d'un carnet de Pierre le Fouineur, du site GitHub, des traductions EN/ES,
-  ou demande « créer un skill », « article », « publier », « OK pour publier ».
+  d'une photo, d'une vidéo, d'un balado, ou demande de retrouver un article,
+  une image, « créer un skill », « publier », « OK pour publier ».
 icon: book-open
 color: green
 metadata:
@@ -24,19 +25,46 @@ Mission du site : rétablir les faits sur les peuples autochtones du Québec, co
 ## Quand utiliser ce skill
 
 - Question sur une nation, les Inuit, un article, un carnet, le catalogue.
+- Retrouver un article, une photo, une vidéo ou une fiche audio.
 - Rédaction ou correction d'une page HTML, d'une traduction, d'une image locale.
 - Publication GitHub Pages, preview locale, lien public.
 - Toute demande qui cite le site, le dépôt GitHub, ou « Premières Nations Québec ».
+
+## Base médiathèque — chercher d'abord ici
+
+Pour retrouver un article, une photo, une vidéo ou une fiche audio, interroger la base du skill **avant** de parcourir le dépôt à la main.
+
+```
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --stats
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py <mots>
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --type article --n 76
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --type photo chasseur
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --type video wendat
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --type audio confluents
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --nation inuit
+```
+
+`--type` : `article`, `photo`, `video`, `audio`.
+
+Après un ajout ou une correction de média, reconstruire la base :
+
+```
+python3 .cursor/skills/premieres-nations-quebec/scripts/rebuild-base.py
+```
+
+Mode d'emploi : [references/base-mediateque.md](references/base-mediateque.md).
+La base ne remplace pas la lecture de la page source avant de citer un fait.
 
 ## Sources — ordre obligatoire
 
 Lire d'abord le dépôt, puis le site public. Ne pas inventer de faits, de chiffres, de citations ou de légendes.
 
-1. Catalogue : `blog-serie-articles.json` (aussi `pages/blog-serie-articles.json` s'il existe).
-2. Article demandé : fichier racine `*.html` **et** source `pages/` si elle existe.
-3. Nations : `locales/nations.json`, `locales/nations-bodies/*.json`, et les pages JSX de référence (`Home.jsx`, `Inuits.jsx`, `Innus.jsx`, etc.).
-4. Site public : `https://socrate83.github.io/premieres-nations-quebec/`
-5. Dépôt : `https://github.com/socrate83/premieres-nations-quebec`
+1. Base du skill : `data/mediateque.sqlite` via `scripts/chercher.py`.
+2. Catalogue : `blog-serie-articles.json` (aussi `pages/blog-serie-articles.json` s'il existe).
+3. Article demandé : fichier racine `*.html` **et** source `pages/` si elle existe.
+4. Nations : `locales/nations.json`, `locales/nations-bodies/*.json`, et les pages JSX de référence (`Home.jsx`, `Inuits.jsx`, `Innus.jsx`, etc.).
+5. Site public : `https://socrate83.github.io/premieres-nations-quebec/`
+6. Dépôt : `https://github.com/socrate83/premieres-nations-quebec`
 
 Détail des nations et des URL : [references/nations.md](references/nations.md).
 Carte du dépôt et du site : [references/site-et-github.md](references/site-et-github.md).
@@ -57,9 +85,9 @@ Si une page publique affiche « Site inaccessible », le contenu de référence 
 
 ## Répondre à une question de contenu
 
-1. Identifier la nation, le thème, ou le numéro d'article.
+1. Chercher dans la base (`chercher.py`) la nation, le thème, le numéro, la photo, la vidéo ou l'audio.
 2. Ouvrir la page source dans le dépôt (article HTML, JSON nation, JSX).
-3. Vérifier le lien public de l'article.
+3. Vérifier le lien public de l'article ou du média.
 4. Répondre en français, avec le lien de la page utilisée.
 5. Si le site et le dépôt divergent, le signaler et s'appuyer sur le fichier source le plus complet.
 
@@ -78,6 +106,7 @@ Chaque nouvel article ou épisode : version française + traductions **EN** et *
 Épisodes d'un même numéro : titre identique + « Partie 1, 2, 3… », fichiers `-partie-2.html`, etc.
 
 Mettre à jour le catalogue (`blog-serie-articles.json`) après un nouveau numéro.
+Puis reconstruire la base médiathèque du skill.
 
 ## Publication — deux portes
 
@@ -109,6 +138,7 @@ node scripts/audit-i18n-coverage.mjs
 node scripts/audit-nation-bodies.mjs
 node scripts/next-untranslated.mjs 8
 python3 .cursor/skills/premieres-nations-quebec/scripts/validate.py
+python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py --stats
 ```
 
 Servir le dépôt à la racine pour vérifier une page : `http://localhost:8000/`.

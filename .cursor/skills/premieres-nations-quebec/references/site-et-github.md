@@ -29,6 +29,7 @@ Publication : GitHub Pages, branche `main`, workflow `.github/workflows/pages.ym
 | `scripts/` | Audits i18n, sitemap, traductions, build Pages |
 | `.cursor/rules/` | Règles toujours actives du projet |
 | `.cursor/skills/premieres-nations-quebec/` | Ce skill |
+| `.cursor/skills/premieres-nations-quebec/data/mediateque.sqlite` | Base articles, photos, vidéos, audio |
 
 `AGENTS.md` décrit le développement, les traductions et les audits.
 

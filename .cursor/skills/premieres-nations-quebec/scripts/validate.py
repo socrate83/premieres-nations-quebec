@@ -25,6 +25,8 @@ REQUIRED_REPO_FILES = [
     "locales/nations-bodies/innus.json",
     "INFO/carnets-pierre/portrait-pierre-le-fouineur.txt",
     ".github/workflows/pages.yml",
+    "videos-catalog.json",
+    "podcasts/catalog.json",
 ]
 
 REQUIRED_SKILL_FILES = [
@@ -32,7 +34,16 @@ REQUIRED_SKILL_FILES = [
     "references/nations.md",
     "references/site-et-github.md",
     "references/redaction-articles.md",
+    "references/base-mediateque.md",
     "scripts/validate.py",
+    "scripts/rebuild-base.py",
+    "scripts/chercher.py",
+    "data/mediateque.sqlite",
+    "data/index.json",
+    "data/articles.json",
+    "data/photos.json",
+    "data/videos.json",
+    "data/audio.json",
 ]
 
 
@@ -112,6 +123,43 @@ def main() -> None:
     for nation in ("Abénaquis", "Algonquins", "Atikamekw", "Cris", "Hurons-Wendat", "Innus", "Inuit", "Malécites", "Micmacs", "Mohawks", "Naskapis"):
         if nation not in article63:
             errors.append(f"article63.html missing nation name: {nation}")
+
+    db_path = SKILL_ROOT / "data" / "mediateque.sqlite"
+    if db_path.is_file():
+        import sqlite3
+
+        con = sqlite3.connect(db_path)
+        try:
+            counts = {
+                "articles": con.execute("SELECT COUNT(*) FROM articles").fetchone()[0],
+                "photos": con.execute("SELECT COUNT(*) FROM photos").fetchone()[0],
+                "videos": con.execute("SELECT COUNT(*) FROM videos").fetchone()[0],
+                "audio": con.execute("SELECT COUNT(*) FROM audio").fetchone()[0],
+            }
+        except sqlite3.Error as exc:
+            errors.append(f"mediateque.sqlite unreadable: {exc}")
+            counts = {}
+        finally:
+            con.close()
+        if counts:
+            if counts["articles"] < 80:
+                errors.append(f"too few articles in database: {counts['articles']}")
+            if counts["photos"] < 30:
+                errors.append(f"too few photos in database: {counts['photos']}")
+            if counts["videos"] < 1:
+                errors.append("no videos in database")
+            if counts["audio"] < 1:
+                errors.append("no audio entries in database")
+            article76 = None
+            con = sqlite3.connect(db_path)
+            try:
+                article76 = con.execute(
+                    "SELECT file FROM articles WHERE numero = '76'"
+                ).fetchone()
+            finally:
+                con.close()
+            if not article76:
+                errors.append("article #76 missing from database")
 
     if errors:
         for item in errors:
