@@ -5,6 +5,9 @@ Static, multilingual (FR / EN / ES) educational website published via **GitHub P
 
 See `README.md` for the project overview and public links.
 
+Skill projet (agents) : `.cursor/skills/premieres-nations-quebec/SKILL.md`
+— nations, Inuit, articles, site GitHub, publication.
+
 ## Cursor Cloud specific instructions
 
 **Noms :** le mainteneur s'appelle **Jean-Claude**. Il a nommé son agent **Socrate**
