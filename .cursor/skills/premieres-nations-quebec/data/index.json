@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-26T22:53:05Z",
+  "database": "data/mediateque.sqlite",
+  "counts": {
+    "articles": 103,
+    "photos": 93,
+    "videos": 6,
+    "audio": 16
+  },
+  "search": "python3 .cursor/skills/premieres-nations-quebec/scripts/chercher.py <mots>",
+  "rebuild": "python3 .cursor/skills/premieres-nations-quebec/scripts/rebuild-base.py"
+}
