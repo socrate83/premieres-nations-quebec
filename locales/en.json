@@ -11,13 +11,13 @@
   },
   "nav": {
     "home": "🏠 Home",
-    "articles": "📚 Index 1–84",
+    "articles": "📚 Articles 1–86",
     "nations": "📰 Nations",
     "videos": "🎬 Videos",
     "audio": "📻 Audio",
     "podcasts": "🎙️ Podcasts",
     "backHome": "← Home",
-    "allArticles": "📚 All articles (1–84)",
+    "allArticles": "📚 All articles (1–86)",
     "parcours": "🧭 Pathways",
     "heritage": "🌱 Today",
     "carnets": "📜 Pierre's Notebooks"
@@ -37,9 +37,9 @@
     "introP2": "This series invites you to discover the 11 First Nations and the Inuit of Nunavik — their history, culture, traditions and place in Quebec today. An invitation to respect and understanding.",
     "nationsTitle": "The Nations",
     "nationsSub": "Click a nation to read its article",
-    "serieTitle": "Numerical index — Articles (84)",
-    "serieSub": "Pedagogical progression #1 to #84. For a thematic exploration, use the <a href=\"#parcours\" style=\"color:var(--or-clair)\">pathways</a> above.",
-    "serieNotice": "Full index kept: Series 1 (#1–#10) to Series 9 — complements the thematic pathways, does not replace them.",
+    "serieTitle": "Thematic series — Articles (86)",
+    "serieSub": "Nine sub-series from #1 to #86: spirituality, history, Quebec know-how, forgotten wisdom, living culture… Each card opens the full article.",
+    "serieNotice": "All articles in one place. Entries #1–#51, then #52–#86 on Quebec — listen button (▶ Listen) on each page.",
     "serieNoticeLink": "Full list →",
     "serieFeatured": "Featured",
     "serieRead": "Read article",
@@ -51,7 +51,7 @@
     "communityTitle": "🤝 Join the community",
     "communityFb": "📘 Join the Facebook group",
     "communitySite": "🌐 Series website",
-    "seeAllArticles": "📚 See all articles (#1 to #84) →",
+    "seeAllArticles": "📚 See all articles (#1 to #86) →",
     "carnetsTitle": "Pierre le Fouineur's Notebooks",
     "carnetsDesc": "Hunting, fishing, fire, winter, portages — 5 notebooks published. Read-aloud · EN / ES.",
     "carnetsDiscover": "Explore the notebooks →",
@@ -253,8 +253,8 @@
   },
   "articlesPage": {
     "title": "📚 All articles",
-    "intro": "Numbered series #1 to #84 — each article includes read-aloud (▶ Listen).",
-    "metaTitle": "All articles (1–84) — First Nations of Quebec",
+    "intro": "Numbered series #1 to #86 — each article includes read-aloud (▶ Listen).",
+    "metaTitle": "All articles (1–86) — First Nations of Quebec",
     "seriesHeading": "Series {num} — articles {start} to {end}"
   },
   "videosPage": {

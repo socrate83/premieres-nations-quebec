@@ -1,6 +1,6 @@
 {
   "baseUrl": "",
-  "introNote": "Tous les articles numérotés du site (#1 à #84 et les prochains) : séries de 10 articles (Série 1 = #1–#10, Série 2 = #11–#20, …). Mettre à jour via scripts/reorganize-blog-series.py après chaque nouveau numéro.",
+  "introNote": "Tous les articles numérotés du site (#1 à #86 et les prochains) : séries de 10 articles (Série 1 = #1–#10, Série 2 = #11–#20, …). Mettre à jour via scripts/reorganize-blog-series.py après chaque nouveau numéro. Le #85 reste réservé à la proposition « Noël, solstice et contes d'hiver », encore en relecture.",
   "featured": {
     "n": "★",
     "title": "La Famille et les Premières Nations",
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "label": "Série 9 — articles 81 à 84",
+      "label": "Série 9 — articles 81 à 86",
       "items": [
         {
           "n": "81",
@@ -554,13 +554,19 @@
           "title": "Les Micmacs (Mi'kmaq) — Histoire et Culture",
           "teaser": "Peuple autochtone de la Gaspésie et des Maritimes : langue mi'kmaw, territoire, légendes et résistance culturelle.",
           "file": "Mi_kmaq/Micmacs.html"
+        },
+        {
+          "n": "86",
+          "title": "Le jeu du snow snake : entre tradition d'hiver et récit",
+          "teaser": "Jeu d'hiver du Nord-Est et des Grands Lacs : une perche de bois glisse dans une rigole de neige glacée, avec une double lecture pour enfants et adultes.",
+          "file": "86-le-jeu-du-snow-snake.html"
         }
       ]
     }
   ],
   "stats": {
-    "articlesNumbered": 84,
+    "articlesNumbered": 86,
     "withFeatured": true,
-    "nextArticle": 85
+    "nextArticle": 87
   }
 }

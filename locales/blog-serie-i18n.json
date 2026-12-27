@@ -339,6 +339,10 @@
     "Mi_kmaq/Micmacs.html": {
       "title": "The Mi'kmaq — History and Culture",
       "teaser": "History and culture of the Mi'kmaq nation."
+    },
+    "86-le-jeu-du-snow-snake.html": {
+      "title": "The snow snake game: between winter tradition and storytelling",
+      "teaser": "A Northeast and Great Lakes winter game: a wooden pole slides in a groove of frozen snow, with a dual reading for children and adults."
     }
   },
   "es": {
@@ -681,6 +685,10 @@
     "Mi_kmaq/Micmacs.html": {
       "title": "Los Mi'kmaq — Historia y cultura",
       "teaser": "Historia y cultura de la nación Mi'kmaq."
+    },
+    "86-le-jeu-du-snow-snake.html": {
+      "title": "El juego del snow snake: entre tradición de invierno y relato",
+      "teaser": "Juego de invierno del Nordeste y de los Grandes Lagos: una pértiga de madera se desliza en un surco de nieve helada, con doble lectura para niños y adultos."
     }
   }
 }
