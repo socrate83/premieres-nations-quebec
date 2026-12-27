@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { articleTranslationSlug } from './lib/article-slug.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const limit = Math.max(0, parseInt(process.argv[2] || '5', 10) || 5);
@@ -54,8 +55,10 @@ items.sort((a, b) => articleNum(a) - articleNum(b));
 
 const missing = [];
 for (const it of items) {
-  const slug = it.file.replace(/\.html$/i, '');
-  if (REDIRECT_ONLY.has(slug)) continue;
+  const fileSlug = it.file.replace(/\.html$/i, '');
+  if (REDIRECT_ONLY.has(fileSlug)) continue;
+  const slug = articleTranslationSlug(root, it.file);
+  if (!slug) continue;
   if (!isTranslated(slug)) missing.push(slug);
 }
 
