@@ -92,4 +92,9 @@ There is no lint/test runner. The read-only audit scripts are the closest thing 
 ```
 node scripts/audit-i18n-coverage.mjs    # i18n / lang-switcher coverage report
 node scripts/audit-nation-bodies.mjs    # nation body translation sanity report
+python3 .cursor/skills/verification-site/scripts/verifier-site.py           # portail, catalogue, images
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --public  # + GitHub Pages
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --corriger # réparations locales sûres
 ```
+
+Le skill `.cursor/skills/verification-site/` décrit quand corriger, puis preview. Pas de push sans « OK pour publier ».
