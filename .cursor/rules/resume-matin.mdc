@@ -14,6 +14,8 @@ Index complet : `AUTOMATISATIONS.txt`
 
 **Lire en premier** : `GITHUB-ALERTES.txt` puis `SOCRATE-STARTUP.txt` — corriger alertes OUVERTES avant de repondre.
 
+Si la mémoire du PC est absente, lancer `python3 scripts/rapport-ouverture.py` et répondre avec ce rapport. Ne pas demander à Jean-Claude de retrouver ces fichiers.
+
 Afficher dans le chat (OUVERTURE — avant toute reponse) :
 0. **Verification erreurs** — GITHUB-ALERTES.txt : alertes ouvertes ? sauvegarde OK ? episodes dus ?
 1. **Alertes GitHub** — ou « aucune alerte »

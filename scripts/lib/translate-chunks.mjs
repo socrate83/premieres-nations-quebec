@@ -33,12 +33,19 @@ async function googleTranslate(text, target) {
       encodeURIComponent(p);
     const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
     if (!r.ok) {
-      out.push(p);
-      continue;
+      throw new Error('Traduction indisponible (' + r.status + ')');
     }
-    const data = await r.json();
+    let data;
+    try {
+      data = await r.json();
+    } catch {
+      throw new Error('Traduction illisible');
+    }
     const tr = (data[0] || []).map((x) => x[0]).join('');
-    out.push(tr || p);
+    if (!tr) {
+      throw new Error('Traduction vide');
+    }
+    out.push(tr);
     await sleep(180);
   }
   return out.join(' ');
@@ -63,7 +70,8 @@ const DIV_LABEL_RE =
 const P_CAP_RE =
   /<p class="(?:img-cap|img-caption|quote-src|quote-source)"([^>]*)>([^<]*)<\/p>/gi;
 
-const HEADING_RE = /<(h[1-4])([^>]*)>([^<]+)<\/\1>/gi;
+const HEADING_RE = /<(h[1-4])([^>]*)>([\s\S]*?)<\/\1>/gi;
+const SPAN_LABEL_RE = /<span class="label">([^<]*)<\/span>/gi;
 const STRONG_RE = /<strong>([^<]+)<\/strong>/gi;
 const LI_RE = /<li([^>]*)>([\s\S]*?)<\/li>/gi;
 const P_RE = /<p([^>]*)>([\s\S]*?)<\/p>/gi;
@@ -127,7 +135,8 @@ export async function translateHtml(html, target, opts = {}) {
   if (!html || html.length < 20) return html;
 
   const collectors = [
-    [HEADING_RE, 3, {}],
+    [HEADING_RE, 3, { allowInlineTags: true, skipBlockNesting: true }],
+    [SPAN_LABEL_RE, 1, {}],
     [DIV_LABEL_RE, 2, {}],
     [P_CAP_RE, 2, {}],
     [LI_RE, 2, { allowInlineTags: true }],

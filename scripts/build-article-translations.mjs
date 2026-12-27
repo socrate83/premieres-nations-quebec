@@ -8,6 +8,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { translateHtml, translateText } from './lib/translate-chunks.mjs';
+import { articleTranslationSlug } from './lib/article-slug.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'blog-serie-articles.json'), 'utf8'));
@@ -37,8 +38,21 @@ function collectItems() {
 }
 
 function extractMainHtml(html) {
-  const rootMatch = html.match(/<div id="pn-article-root"[^>]*>([\s\S]*?)<\/div>\s*(?=<script)/i);
-  if (rootMatch) return rootMatch[1].trim();
+  const open = html.search(/<div\b[^>]*\bid=["']pn-article-root["'][^>]*>/i);
+  if (open >= 0) {
+    const tagEnd = html.indexOf('>', open);
+    if (tagEnd >= 0) {
+      const divTag = /<\/?div\b[^>]*>/gi;
+      divTag.lastIndex = tagEnd + 1;
+      let depth = 1;
+      let match;
+      while ((match = divTag.exec(html))) {
+        if (match[0][1] === '/') depth -= 1;
+        else if (!/\/>$/.test(match[0])) depth += 1;
+        if (depth === 0) return html.slice(tagEnd + 1, match.index).trim();
+      }
+    }
+  }
 
   const navEnd = html.search(/<\/nav>/i);
   const start = navEnd >= 0 ? navEnd + 6 : 0;
@@ -56,10 +70,16 @@ function pageTitle(html) {
 const blogI18n = { en: {}, es: {} };
 
 async function processItem(item) {
-  const slug = item.file.replace(/\.html$/i, '');
-  if (onlySet && !onlySet.has(slug) && !onlySet.has(item.file)) return;
+  const fileSlug = item.file.replace(/\.html$/i, '');
+  const slug = articleTranslationSlug(root, item.file);
+  if (!slug) {
+    console.log('skip-nation-or-missing', item.file);
+    return;
+  }
+  if (onlySet && !onlySet.has(slug) && !onlySet.has(fileSlug) && !onlySet.has(item.file)) return;
 
   const outPath = path.join(outDir, slug + '.json');
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
   if (skipExisting && fs.existsSync(outPath)) {
     console.log('skip', slug);
     return;

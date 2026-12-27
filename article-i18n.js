@@ -36,7 +36,12 @@
     if (frSnapshot) return;
     var root = articleRoot();
     if (!root) return;
-    frSnapshot = { html: root.innerHTML, title: document.title };
+    var footer = document.querySelector('footer');
+    frSnapshot = {
+      html: root.innerHTML,
+      title: document.title,
+      footer: footer ? footer.innerHTML : null,
+    };
   }
 
   function fetchArticle(slug, lang) {
@@ -93,6 +98,12 @@
     }
   }
 
+  function restoreFooter(html) {
+    if (!html) return;
+    var footer = document.querySelector('footer');
+    if (footer) footer.innerHTML = html;
+  }
+
   function applyArticle(lang) {
     slug = articleSlug();
     var root = articleRoot();
@@ -103,6 +114,7 @@
     if (lang === 'fr' && frSnapshot) {
       root.innerHTML = frSnapshot.html;
       if (frSnapshot.title) document.title = frSnapshot.title;
+      restoreFooter(frSnapshot.footer);
       setNotice('fr', true);
       showMachineNotice('fr');
       reinitAudio();
@@ -117,6 +129,7 @@
       var pack = data[lang];
       if (pack.html) root.innerHTML = pack.html;
       if (pack.title) document.title = pack.title;
+      if (pack.footer) restoreFooter(pack.footer);
       setNotice(lang, true);
       showMachineNotice(lang);
       reinitAudio();
