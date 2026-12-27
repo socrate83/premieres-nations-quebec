@@ -2,9 +2,10 @@
 name: verification-site
 description: >-
   Vérifie le site Premières Nations et Inuit du Québec, local et public, puis
-  corrige les pannes sûres. Utiliser quand Jean-Claude demande de vérifier le
-  site, un lien, une image cassée, une page « Site inaccessible », un article
-  absent, un compteur faux, ou de contrôler GitHub Pages après une publication.
+  corrige les pannes sûres. Utiliser après l'ajout d'un nouvel article, avant
+  de le mettre en ligne, et quand Jean-Claude demande de vérifier le site, un
+  lien, une image cassée, une page « Site inaccessible », un article absent,
+  un compteur faux, ou GitHub Pages après une publication.
 icon: shield-check
 color: orange
 metadata:
@@ -20,10 +21,45 @@ Ce skill sert à **constater** un problème, puis à **modifier le site** quand 
 
 ## Quand l'utiliser
 
+Deux moments sont obligatoires pour un article nouveau :
+
+1. **Après l'ajout** de l'article, avant la preview. Contrôler le site local et l'article.
+2. **Avant de le mettre en ligne**, juste avant de demander « OK, publie ». Recontrôler le site local, l'article, et l'état public actuel.
+
+Après publication, recontrôler le lien public de l'article.
+
+Aussi :
+
 - « Vérifie le site », « il y a un problème », « la page ne s'ouvre pas », « l'image est cassée ».
-- Après une réouverture, un nouvel article, ou une correction HTML.
-- Avant de proposer une preview, et encore après un push, pour le lien public.
+- Après une réouverture ou une correction HTML.
 - Si `Home.html`, une page nation, `Articles.html` ou `Inuits.html` semble fermée.
+
+## Nouvel article — ordre obligatoire
+
+Remplacer `NOM.html` par le fichier de l'article, par exemple `86-le-jeu-du-snow-snake.html`.
+
+Après l'ajout, avant la preview :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html
+```
+
+Avant la mise en ligne :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --public
+```
+
+Après publication :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html --public
+```
+
+`--article dernier` prend le dernier fichier du catalogue.
+
+Une ligne `ERREUR` sur le nouvel article, le portail, le catalogue ou le compteur bloque la preview et la publication. Une ligne `SITE` est un problème plus ancien : le signaler à Jean-Claude, sans l'attribuer au nouvel article. Ne pas mettre l'article en ligne si le portail public est fermé ou si l'article lui-même est en erreur.
 
 ## Contrôle — toujours commencer ici
 

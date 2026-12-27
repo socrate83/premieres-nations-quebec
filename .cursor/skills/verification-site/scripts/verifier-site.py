@@ -59,11 +59,15 @@ STUB_MARK = "Site inaccessible"
 class Rapport:
     def __init__(self) -> None:
         self.erreurs: list[str] = []
+        self.erreurs_site: list[str] = []
         self.avertissements: list[str] = []
         self.corrections: list[str] = []
 
     def erreur(self, message: str) -> None:
         self.erreurs.append(message)
+
+    def erreur_site(self, message: str) -> None:
+        self.erreurs_site.append(message)
 
     def avertir(self, message: str) -> None:
         self.avertissements.append(message)
@@ -344,11 +348,77 @@ def fetch(url: str) -> tuple[int, str]:
         return 0, str(exc.reason)
 
 
-def verifier_public(rapport: Rapport, data: dict) -> None:
+def nom_article(valeur: str) -> str:
+    if valeur in {"dernier", "latest"}:
+        data = catalogue()
+        items = articles_catalogue(data)
+        if not items:
+            raise SystemExit("Catalogue vide : impossible de prendre le dernier article")
+        return Path(items[-1]["file"]).name
+    return Path(valeur).name
+
+
+def verifier_article(rapport: Rapport, filename: str, images: dict[str, list[Path]], data: dict) -> None:
+    root_file = REPO_ROOT / filename
+    pages_file = REPO_ROOT / "pages" / filename
+    if not root_file.exists():
+        rapport.erreur(f"Nouvel article absent de la racine : {filename}")
+        if pages_file.exists():
+            rapport.erreur(f"La source pages/{filename} existe, mais la copie déployée manque")
+        return
+    text = lire(root_file)
+    if est_stub(text):
+        rapport.erreur(f"Nouvel article remplacé par la page fermée : {filename}")
+    if len(text) < 800:
+        rapport.erreur(f"Nouvel article trop court : {filename}")
+    if "../" in text:
+        for url in refs_locales(root_file):
+            if url.startswith("../"):
+                cible = url[3:].split("#", 1)[0].split("?", 1)[0]
+                if cible and (REPO_ROOT / cible).exists():
+                    rapport.erreur(f"Nouvel article garde un chemin ../ : {filename} → {url}")
+    if re.search(r"(?:media\.)?base44\.com|base44\.app", text, re.I):
+        rapport.erreur(f"Nouvel article contient encore un lien Base44 : {filename}")
+    for url in refs_locales(root_file):
+        if Path(url).suffix.lower() not in IMAGE_EXTS:
+            continue
+        if image_presente(root_file, url):
+            continue
+        matches = images.get(Path(url).name, [])
+        if len(matches) == 1:
+            ailleurs = matches[0].relative_to(REPO_ROOT)
+            rapport.erreur(f"Image du nouvel article introuvable : {url} (fichier présent : {ailleurs})")
+        else:
+            rapport.erreur(f"Image du nouvel article absente du dépôt : {url}")
+    catalogue_files = {item.get("file") for item in articles_catalogue(data)}
+    if filename not in catalogue_files:
+        rapport.erreur(f"Nouvel article absent du catalogue : {filename}")
+    articles_index = REPO_ROOT / "Articles.html"
+    if articles_index.exists() and filename not in lire(articles_index):
+        rapport.erreur(f"Nouvel article absent de Articles.html : {filename}")
+    slug_match = re.search(r'data-pn-article-slug=["\']([^"\']+)["\']', text)
+    slug = slug_match.group(1) if slug_match else Path(filename).stem
+    loc = REPO_ROOT / "locales" / "articles" / f"{slug}.json"
+    if not loc.exists():
+        rapport.erreur(f"Traduction EN/ES absente pour le nouvel article : {filename}")
+    else:
+        try:
+            traduit = json.loads(loc.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            rapport.erreur(f"Traduction illisible : {loc.relative_to(REPO_ROOT)}")
+        else:
+            for lang in ("en", "es"):
+                body = traduit.get(lang, {}).get("html")
+                if not isinstance(body, str) or len(body) < 50:
+                    rapport.erreur(f"Traduction {lang.upper()} incomplète pour le nouvel article : {filename}")
+
+
+def verifier_public(rapport: Rapport, data: dict, article: str | None = None) -> None:
     pages = ["Home.html", "Articles.html", "Inuits.html", "Videos.html", "Audio.html"]
     items = articles_catalogue(data)
-    if items:
-        pages.append(items[-1]["file"])
+    cible = article or (items[-1]["file"] if items else None)
+    if cible:
+        pages.append(cible)
     for rel in pages:
         status, body = fetch(f"{PUBLIC_BASE}/{rel}")
         if status != 200:
@@ -356,9 +426,8 @@ def verifier_public(rapport: Rapport, data: dict) -> None:
             continue
         if est_stub(body):
             rapport.erreur(f"Page publique encore fermée : {PUBLIC_BASE}/{rel}")
-    latest = items[-1]["file"] if items else None
-    if latest and (REPO_ROOT / latest).exists():
-        for url in refs_locales(REPO_ROOT / latest):
+    if cible and (REPO_ROOT / cible).exists():
+        for url in refs_locales(REPO_ROOT / cible):
             if Path(url).suffix.lower() not in IMAGE_EXTS:
                 continue
             status, _ = fetch(f"{PUBLIC_BASE}/{url}")
@@ -463,7 +532,7 @@ def corriger(rapport: Rapport, images: dict[str, list[Path]]) -> None:
                 rapport.corrige(f"Compte 1–{n} rétabli dans {path.name}")
 
 
-def controler(public: bool) -> Rapport:
+def controler(public: bool, article: str | None = None) -> Rapport:
     rapport = Rapport()
     try:
         data = catalogue()
@@ -473,12 +542,22 @@ def controler(public: bool) -> Rapport:
     images = index_images()
     verifier_portail(rapport)
     verifier_catalogue(rapport, data)
+    avant_images = len(rapport.erreurs)
     verifier_images(rapport, images)
+    if article:
+        # Les images manquantes d'anciennes pages restent visibles, sans bloquer le nouvel article.
+        anciennes = list(rapport.erreurs[avant_images:])
+        rapport.erreurs = rapport.erreurs[:avant_images]
+        for message in anciennes:
+            if article not in message:
+                rapport.erreur_site(message)
     verifier_comptes(rapport, data)
     verifier_base44(rapport)
     verifier_traductions(rapport)
+    if article:
+        verifier_article(rapport, article, images, data)
     if public:
-        verifier_public(rapport, data)
+        verifier_public(rapport, data, article)
     return rapport
 
 
@@ -489,11 +568,18 @@ def afficher(rapport: Rapport) -> None:
     print(f"Erreurs : {len(rapport.erreurs)}")
     for item in rapport.erreurs:
         print(f"  ERREUR   {item}")
+    if rapport.erreurs_site:
+        print(f"Problèmes déjà présents sur le site : {len(rapport.erreurs_site)}")
+        for item in rapport.erreurs_site:
+            print(f"  SITE     {item}")
     print(f"Avertissements : {len(rapport.avertissements)}")
     for item in rapport.avertissements:
         print(f"  AVIS     {item}")
     if not rapport.erreurs:
-        print("Résultat : aucune erreur bloquante.")
+        if rapport.erreurs_site:
+            print("Résultat : le nouvel article peut continuer. Des problèmes plus anciens restent sur le site.")
+        else:
+            print("Résultat : aucune erreur bloquante.")
     else:
         print("Résultat : problèmes à corriger avant publication.")
 
@@ -502,13 +588,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Vérifier le site Premières Nations Québec")
     parser.add_argument("--public", action="store_true", help="Vérifier aussi GitHub Pages")
     parser.add_argument("--corriger", action="store_true", help="Appliquer les corrections locales sûres")
+    parser.add_argument(
+        "--article",
+        help="Après un nouvel article : fichier HTML, ou « dernier » pour le dernier du catalogue",
+    )
     args = parser.parse_args()
 
+    article = nom_article(args.article) if args.article else None
     corrections = Rapport()
     if args.corriger:
         images = index_images()
         corriger(corrections, images)
-    rapport = controler(args.public)
+    rapport = controler(args.public, article)
     rapport.corrections = corrections.corrections
     afficher(rapport)
     return 1 if rapport.erreurs else 0

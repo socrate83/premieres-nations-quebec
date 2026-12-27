@@ -95,6 +95,7 @@ node scripts/audit-nation-bodies.mjs    # nation body translation sanity report
 python3 .cursor/skills/verification-site/scripts/verifier-site.py           # portail, catalogue, images
 python3 .cursor/skills/verification-site/scripts/verifier-site.py --public  # + GitHub Pages
 python3 .cursor/skills/verification-site/scripts/verifier-site.py --corriger # réparations locales sûres
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html  # après un nouvel article
 ```
 
-Le skill `.cursor/skills/verification-site/` décrit quand corriger, puis preview. Pas de push sans « OK pour publier ».
+Le skill `.cursor/skills/verification-site/` décrit quand corriger, puis preview. Après l'ajout d'un article, puis encore avant de le mettre en ligne, lancer `--article`. Pas de push sans « OK pour publier ».

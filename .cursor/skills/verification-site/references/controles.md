@@ -2,6 +2,16 @@
 
 Script : `python3 .cursor/skills/verification-site/scripts/verifier-site.py`
 
+## Nouvel article
+
+Après l'ajout, puis encore avant la mise en ligne :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html
+```
+
+`--article` vérifie le portail, le catalogue, le compteur, puis l'article : fichier racine, images, chemins, Base44, présence dans `Articles.html`, traductions EN et ES. Les images manquantes d'anciennes pages s'affichent en `SITE` et ne bloquent pas ce contrôle. Après publication, ajouter `--public` pour le lien de l'article.
+
 ## Erreurs
 
 | Contrôle | Échec |
