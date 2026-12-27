@@ -4,6 +4,8 @@ backups/
 .DS_Store
 Thumbs.db
 *.log
+__pycache__/
+*.pyc
 .agents/
 # Memoire agent (dans ~/.cursor/socrate/) — ne pas versionner si recree par erreur
 INFO/memoire-agent/
