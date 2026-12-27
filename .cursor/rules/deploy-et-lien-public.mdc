@@ -8,9 +8,10 @@ alwaysApply: true
 Après **toute modification** des fichiers du site (HTML, JSON, JS, CSS, workflows, locales) :
 
 1. **Terminer le travail** demandé par Jean-Claude.
-2. **Preview locale** — attendre « **OK, publie** » (ou « OK pour publier ») avant tout push.
-3. **Commit + push** sur `main` seulement après cet accord explicite.
-4. **Toujours** conclure la réponse push avec le lien public vérifié (page, i18n, images, catalogue).
+2. **Vérifier le site** après un article nouveau, puis encore avant la mise en ligne : `python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html`.
+3. **Preview locale** — attendre « **OK, publie** » (ou « OK pour publier ») avant tout push.
+4. **Commit + push** sur `main` seulement après cet accord explicite.
+5. **Toujours** conclure la réponse push avec le lien public vérifié (page, i18n, images, catalogue), après `verifier-site.py --article NOM.html --public`.
 
 ## Liens publics (GitHub Pages)
 

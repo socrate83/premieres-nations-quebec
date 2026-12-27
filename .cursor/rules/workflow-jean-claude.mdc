@@ -28,6 +28,22 @@ Ex. #80 — titre identique + « Partie 1, 2, 3, 4 ». Fichiers `-partie-2.html`
 
 Chaque article/épisode : **EN + ES** avant preview. Jean-Claude vérifie avant « OK, publie ».
 
+## Vérification du site
+
+Après l'ajout d'un article nouveau, puis encore avant de le mettre en ligne :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --article NOM.html
+```
+
+Avant publication, contrôler aussi l'état public :
+
+```
+python3 .cursor/skills/verification-site/scripts/verifier-site.py --public
+```
+
+Une erreur sur le nouvel article, le portail ou le catalogue bloque la preview. Après publication, revérifier le lien public de l'article.
+
 ## Rapport journalier
 
 - **Fin de journée** : compléter `journal/YYYY-MM-DD.md` (fait / pas fait / erreurs)
